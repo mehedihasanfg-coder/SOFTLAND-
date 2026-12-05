@@ -87,6 +87,7 @@ bool isNumericField(String f) {
       s == 'advance' || s == 'deduction' || s.contains('working days') ||
       s.contains('present days') || s.contains('absent days') ||
       s.contains('overtime hours') || s.contains('total price') ||
+      s.contains('unit price') || s.contains('unit size') ||
       s.contains('payment amount') || s == 'previous paid' ||
       s == 'current paid' || s == 'total paid' ||
       s == 'remaining balance';
@@ -1451,6 +1452,15 @@ class _RecordFormDialogState extends State<RecordFormDialog> {
     controllers['Plot / Flat']!.text = v['Plot / Flat'] ?? '';
     controllers['Contact Address']!.text = v['Contact Address'] ?? '';
     controllers['Total Price']!.text = v['Total Price'] ?? '0';
+    for (final field in [
+      'NID Number', 'Date of Birth', 'Phone Number', 'Contact Address',
+      'Unit Price (P.S.F)', 'Total Unit Size (S.F)', 'Bank Account No.',
+      'Bank Name', 'Payment Method', 'Attachment File', 'Notes',
+    ]) {
+      if (controllers.containsKey(field)) {
+        controllers[field]!.text = v[field] ?? '';
+      }
+    }
     selectedCustomerId = v['Customer ID'];
     _recalculateMemo();
     setState(() {});
