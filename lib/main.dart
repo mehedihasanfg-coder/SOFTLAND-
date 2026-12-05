@@ -21,11 +21,15 @@ const menuItems = [
 
 const employeeFields = [
   'Employee Name', 'Employee ID', 'Designation', 'Department',
-  'Phone Number', 'Address', 'Joining Date', 'Basic Salary'
+  'Father Name', 'Mother Name', 'NID Number', 'Date of Birth',
+  'Phone Number', 'Present Address', 'Permanent Address',
+  'Joining Date', 'Basic Salary', 'Attachment File', 'Photo File'
 ];
 const customerFields = [
-  'Customer Name', 'Customer ID', 'Phone Number', 'Address',
-  'Project / Property', 'Plot / Flat', 'Total Price', 'Notes'
+  'Customer Name', 'Customer ID', 'NID Number', 'Date of Birth',
+  'Phone Number', 'Contact Address', 'Project / Property', 'Plot / Flat',
+  'Unit Price (P.S.F)', 'Total Unit Size (S.F)', 'Total Price',
+  'Bank Account No.', 'Bank Name', 'Payment Method', 'Attachment File', 'Notes'
 ];
 const salaryFields = [
   'Employee Name', 'Employee ID', 'Designation', 'Department',
@@ -76,7 +80,8 @@ List<String> fieldsFor(String section) {
 
 bool isNumericField(String f) {
   final s = f.toLowerCase().trim();
-  if (s == 'salary month' || s == 'payment date') return false;
+  if (s == 'salary month' || s == 'payment date' || s == 'date of birth' ||
+      s == 'joining date') return false;
   return s == 'basic salary' || s.contains('amount') || s.contains('bonus') ||
       s.contains('allowance') || s == 'medical' || s == 'conveyance' ||
       s == 'advance' || s == 'deduction' || s.contains('working days') ||
@@ -1430,7 +1435,8 @@ class _RecordFormDialogState extends State<RecordFormDialog> {
     controllers['Designation']!.text = v['Designation'] ?? '';
     controllers['Department']!.text = v['Department'] ?? '';
     controllers['Phone Number']!.text = v['Phone Number'] ?? '';
-    controllers['Employee Address']!.text = v['Address'] ?? '';
+    controllers['Employee Address']!.text = v['Present Address'] ??
+      v['Address'] ?? '';
     controllers['Basic Salary']!.text = v['Basic Salary'] ?? '0';
     selectedEmployeeId = v['Employee ID'];
     _recalculate();
@@ -1443,6 +1449,7 @@ class _RecordFormDialogState extends State<RecordFormDialog> {
     controllers['Customer ID']!.text = v['Customer ID'] ?? '';
     controllers['Project / Property']!.text = v['Project / Property'] ?? '';
     controllers['Plot / Flat']!.text = v['Plot / Flat'] ?? '';
+    controllers['Contact Address']!.text = v['Contact Address'] ?? '';
     controllers['Total Price']!.text = v['Total Price'] ?? '0';
     selectedCustomerId = v['Customer ID'];
     _recalculateMemo();
@@ -1577,8 +1584,10 @@ class _RecordFormDialogState extends State<RecordFormDialog> {
                 ...fields.map((field) {
                   final readOnly = _isReadOnly(field);
                   final multiline = field == 'Address' ||
-                    field == 'Employee Address' || field == 'Notes' ||
-                    field == 'Letter Body' || field == 'Remarks';
+                    field == 'Present Address' || field == 'Permanent Address' ||
+                    field == 'Contact Address' || field == 'Employee Address' ||
+                    field == 'Notes' || field == 'Letter Body' ||
+                    field == 'Remarks';
                   return Padding(
                     padding: const EdgeInsets.only(bottom: 10),
                     child: TextFormField(
